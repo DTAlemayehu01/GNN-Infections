@@ -197,16 +197,17 @@ graph_type = Generators.LineIIDExpGraph
 # observer_constraint = fix_arc
 observer_constraint = force_end_points
 # more_features=False
-graph_size = 30
+graph_size = 20
 iters = 100
 
 end_points = True
 
 for _ in range(iters):
-    n = random.randint(20, graph_size)
+    # n = random.randint(20, graph_size)
+    n = graph_size
     x = make_data(
         1, observers, graph_type, n,
-        extra_edge_features=True,
+        extra_edge_features=False,
         parent_node_feature=False,
         extra_node_features=False,
         observer_constraints=observer_constraint
@@ -215,7 +216,7 @@ for _ in range(iters):
     dataset.append(x)
 
 train_data, test_data = train_test_split(dataset, test_size=0.2, random_state=42)
-train_data = DataLoader(train_data, batch_size=10)
+train_data = DataLoader(train_data, batch_size=20)
 test_data = DataLoader(test_data)
 
 #num_features, num_predictions = dataset[0].x.shape[1], dataset[0].y.shape[1]
@@ -264,7 +265,8 @@ class GCN(torch.nn.Module):
 
 model = GCN()
 pos_weight = torch.tensor([20/1])
-criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+#criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+criterion = torch.nn.CrossEntropyLoss()
 y_post_processing = False
 #num_features, num_predictions = dataset[0].x.shape[1], dataset[0].y.shape[1]
 #class softGCN(torch.nn.Module):
@@ -315,7 +317,7 @@ y_post_processing = False
 # criterion = torch.nn.BCELoss()
 learning_rate=0.01
 optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
-scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, patience=5)
+#scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, patience=5)
 
 def train(model, data):
       optimizer.zero_grad() 
@@ -374,7 +376,7 @@ def test(model, dataset):
       return accuracy, precision, recall, f1
 
 model.train()
-for epoch in range(1000):
+for epoch in range(2000):
     epoch_loss = 0
     print("Individual Losses: ", end="")
     for data in train_data:

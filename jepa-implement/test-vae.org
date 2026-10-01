@@ -1,0 +1,44 @@
+#+title: Model
+#+PROPERTY: header-args:python  :session py :python ./.venv/bin/python
+#+PROPERTY: HEADER-ARGS+ :eval no-export
+#+author: Danny Alemayehu
+#+OPTIONS: todo:nil prop:nil
+#+latex_header: \input{~/.local/bin/script-resources/useful-packages.tex}
+#+latex_header: \usepackage{titlesec}
+#+latex_header: \newcommand{\sectionbreak}{\clearpage}
+
+* Imports
+#+name: numpy
+#+begin_src python
+import numpy as np
+#+end_src
+
+#+name: pytorch 
+#+begin_src python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+#+end_src
+
+#+name: pytorch-geometric
+#+begin_src python
+import torch_geometric.nn as gnn
+import torch_geometric.data as gnn_data
+import torch_geometric.utils as gnn_utils
+#+end_src
+* Model
+** Utility Models
+#+begin_src python
+class GNN(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        torch
+#+end_src
+** Main Model
+#+begin_src python
+class InfectionJepa(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.
+#+end_src
+
